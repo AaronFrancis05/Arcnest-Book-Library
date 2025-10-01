@@ -1,103 +1,246 @@
+"use client";
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+//import { useQuery } from "@apollo/client/react";
+import { FaSearch, FaArrowRight, FaArrowLeft, FaBook } from "react-icons/fa";
+import Footer from "@componets/footer";
+import Pricing from "@componets/pricing";
+import Services from "@componets/services";
+import ContextLayout from "@providers/ContextProvider";
+import { useContext } from "react";
+// import getBooks from "../Queries/queries";
+
 import Image from "next/image";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  //const { loading, error, data } = useQuery(getBooks);
+  //const { loading, error, data: queryData } = useQuery(getBooks);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  //console.log(queryData?.books);
+  const [books, setBooks] = useState([]);
+
+  // useEffect(() => {
+  //     if (queryData?.books) {
+  //         setBooks(queryData.books);
+  //     }
+  // }, [queryData]);
+
+  const { dark } = useContext(ContextLayout);
+  // const localBooks = [{ id: 1, name: "Schelock Home", genre: "Scifi", author: "David Bambel" },
+  //               {id: 2, name: "Love in the Mist", genre: "Thriller", author: "David Bambel"},
+  //               {id: 3, name: "Dawn of Mystery", genre: "Love", author: "Nathaniel Peters"},
+  //               { id: 4, name: "Fantastic Beasts and where to find them.", genre: "Love", author: "Jeremy Isreal" },
+  //               { id: 5, name: "The wizard of Oz", genre: "Love", author: "Evelyn Nickels" },
+  //               { id: 6, name: "Alice and the Tea party", genre: "Love", author: "Alice Schemrt" } ]
+  // const books = queryData?.books || [];
+  const [currentSlide, setCurrentSlide] = useState(3);
+  const [prevSlide, setPrevSlide] = useState(0);
+  //const [selectedGenre, setSelectedGenre] = useState(null);
+  //console.log(currentSlide);
+
+  const handleNext = () => {
+    //currentSlide===books.length-1?3 :currentSlide+3;
+
+    (books.length > prevSlide && books.length <= currentSlide) ||
+    books.length === 0
+      ? null
+      : setCurrentSlide(currentSlide + 3);
+    //setCurrentSlide(currentSlide + 3);
+
+    (books.length > prevSlide && books.length <= currentSlide) ||
+    books.length === 0
+      ? null
+      : setPrevSlide(currentSlide);
+  };
+  // console.log(books.length);
+
+  // console.log(currentSlide);
+  // console.log(prevSlide);
+
+  const handlePrev = () => {
+    currentSlide === 3 ? null : setCurrentSlide(currentSlide - 3);
+    currentSlide === 3 ? null : setPrevSlide(prevSlide - 3);
+  };
+  return (
+    <main className=" flex items-center justify-center flex-col">
+      <div className="border-2 border-orange-300 p-1 font-bold rounded-xl max-md:w-2/3 w-1/3 my-8 text-center">
+        <h1 className="bg-gradient-to-r from-orange-400 via-orange-300 to-purple-500 bg-clip-text text-transparent">
+          Introducing Arcnest Library.
+        </h1>
+      </div>
+      <div className="mt-5 ">
+        <h2 className=" text-3xl text-center">
+          Discover, Borrow, and Enjoy <br className="block md:hidden" />
+          Books Anytime, Anywhere.
+        </h2>
+      </div>
+      <div className="relative flex items-center justify-center  max-lg:w-2/4 lg:w-1/4  my-10">
+        <input
+          type="search"
+          id="search"
+          className={`w-full rounded-xl text-gray-800 font-bold px-2 outline-none ${
+            dark ? "shadow-md" : "shadow-lg"
+          } shadow-gray-300`}
+          placeholder="Search for books..."
+        />
+        <FaSearch
+          type="submit"
+          className={`${
+            dark ? "text-gray-400" : "text-red-400"
+          } absolute right-10 cursor-pointer`}
+        />
+      </div>
+
+      {
+        <div className="Bookwrapper flex lg:flex-col w-full gap-10 max-sm:gap-2 max-md:justify-center">
+          {/* type 1 */}
+          <div className="flex flex-col items-center justify-center  max-lg:w-1/2">
+            <h3 className="font-bold text-2xl my-2">Education</h3>
+            <div className="flex items-center justify-evenly max-sm:  max-sm:w-full max-md:w-full max-md:h-full max-md:justify-between px-2 md:px-5  w-4/5  max-lg:h-4/5 max-lg:py-4 max-sm:p-4  h-[30vh]">
+              <FaArrowLeft
+                className={`cursor-pointer ${
+                  currentSlide === 3
+                    ? "text-gray-400 disabled:"
+                    : "text-gray-900"
+                }`}
+                onClick={handlePrev}
+              />
+              <div className="flex items-center max-lg:flex-col gap-2 justify-evenly md:gap-5">
+                {books.length &&
+                  books
+                    .filter((book) => book.genre === "Education")
+                    .map((info, index) => {
+                      const newId = index + 1;
+                      return (
+                        <div
+                          key={newId}
+                          className={`${
+                            newId <= currentSlide && newId > prevSlide
+                              ? "flex"
+                              : "hidden"
+                          }  flex-col items-center justify-center gap-4  h-48 w-56 max-sm:w-44   bg-gray-100 border-2 border-gray-300 rounded-xl `}
+                        >
+                          <div className="w-full">
+                            <h4
+                              className={`${
+                                !dark ? "text-orange-500" : "text-gray-800"
+                              } w-full text-center  `}
+                            >
+                              {info.name}
+                            </h4>
+                          </div>
+                          <div>
+                            <Link
+                              to={"/"}
+                              className="bg-blue-600 p-2 rounded-lg hover:bg-blue-800 hover:text-white text-white font-bold"
+                            >
+                              Checkout
+                            </Link>
+                          </div>
+                        </div>
+                      );
+                    })}
+              </div>
+              <FaArrowRight
+                className={`cursor-pointer ${
+                  books.length <= currentSlide
+                    ? "text-gray-400 disabled:"
+                    : "text-gray-900"
+                }`}
+                onClick={handleNext}
+              />
+            </div>
+          </div>
+          {/* type 2 */}
+          {/* <div className='flex flex-col items-center justify-center  max-lg:w-1/2'>
+          <div className='flex items-center justify-evenly max-sm:w-full   max-md:w-full max-md:h-full  max-md:justify-between px-2 md:px-5  w-4/5  max-lg:h-4/5 max-lg:py-4 max-sm:p-4  h-[30vh]'>
+            <FaArrowLeft className='cursor-pointer text-gray-400' />
+            <div className='flex items-center max-lg:flex-col gap-2 justify-evenly md:gap-5'>
+              {data.slice(0,3).map(info => <div key={info.id} className='flex flex-col items-center justify-evenly gap-4 p-14 max-sm:px-10  w-auto  bg-gray-100 border-2 border-gray-300 rounded-xl '>
+                <div className='w-full'><h4 className={`${dark ? "text-orange-500" : "text-gray-800"} `}>{info.name}</h4></div>
+                <div>
+                  <Link to={'/'} className='bg-blue-600 p-2 rounded-lg hover:bg-blue-800 hover:text-white text-white font-bold'>Checkout</Link>
+                </div>
+
+              </div>)}
+            </div>
+            <FaArrowRight className='cursor-pointer' />
+          </div>
+        </div> */}
+          <div className="flex flex-col items-center justify-center  max-lg:w-1/2">
+            <h3 className="font-bold text-2xl my-2">Fantasy</h3>
+            <div className="flex items-center justify-evenly max-sm:  max-sm:w-full max-md:w-full max-md:h-full max-md:justify-between px-2 md:px-5  w-4/5  max-lg:h-4/5 max-lg:py-4 max-sm:p-4  h-[30vh]">
+              <FaArrowLeft
+                className={`cursor-pointer ${
+                  currentSlide === 3 ? "text-gray-400" : "text-gray-900"
+                }`}
+                onClick={handlePrev}
+              />
+              <div className="flex items-center max-lg:flex-col gap-2 justify-evenly md:gap-5">
+                {books.length &&
+                  books
+                    .filter((book) => book.genre === "Fantasy")
+                    .map((info, index) => {
+                      const newId = index + 1;
+                      return (
+                        <div
+                          key={newId}
+                          className={`${
+                            newId <= currentSlide && newId > prevSlide
+                              ? "flex"
+                              : "hidden"
+                          }  flex-col items-center justify-center gap-4  h-48 w-56 max-sm:w-44   bg-gray-100 border-2 border-gray-300 rounded-xl `}
+                        >
+                          <div className="w-full">
+                            <h4
+                              className={`${
+                                !dark ? "text-orange-500" : "text-gray-800"
+                              } w-full text-center  `}
+                            >
+                              {info.name}
+                            </h4>
+                          </div>
+                          <div>
+                            <Link
+                              to={"/"}
+                              className="bg-blue-600 p-2 rounded-lg hover:bg-blue-800 hover:text-white text-white font-bold"
+                            >
+                              Checkout
+                            </Link>
+                          </div>
+                        </div>
+                      );
+                    })}
+              </div>
+              <FaArrowRight
+                className={`cursor-pointer ${
+                  books.length <= currentSlide
+                    ? "text-gray-400"
+                    : "text-gray-900"
+                }`}
+                onClick={handleNext}
+              />
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      }
+
+      {/* <div className='flex items-center justify-center gap-64 max-sm:gap-2 my-8'>
+        <div className='flex flex-col '>
+          <div className='flex items-center gap-2 '><FaBook /> <p>Thousands of books available.</p></div>
+          <div className='flex items-center gap-2 '><FaBook /> <p>E-books and physical copies.</p></div>
+        </div>
+
+        <div className='flex flex-col'>
+          <div className='flex items-center gap-2 '><FaBook /> <p>Free Membership.</p></div>
+          <div className='flex items-center gap-2 '><FaBook /> <p>Thousands of books available.</p></div>
+        </div>
+
+      </div> */}
+
+      <Services />
+      <Pricing />
+      <Footer />
+    </main>
   );
 }
